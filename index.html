@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Chamalsha Liyanage — Kingswood College Kandy">
+  <title>DATUM D-01 — First Edition Mobile Instrument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="modules.css">
+  <link rel="stylesheet" href="display.css">
+  <link rel="stylesheet" href="service.css">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+  <header class="site-header">
+    <div class="header-wrap">
+      <a href="#top" class="brand" aria-label="Datum Instruments Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">DATUM</span>
+        <span class="brand-model">D-01</span>
+      </a>
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+        <a href="#hardware" class="is-current">Hardware</a>
+        <a href="#optics">Optics</a>
+        <a href="#display">Display</a>
+        <a href="#thermal">Endurance</a>
+        <a href="#service">Service</a>
+        <a href="#specs">Specs</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="sound-btn" id="soundToggle" aria-pressed="false">
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span id="soundToggleLabel">Sound Off</span>
+        </button>
+        <a href="#reserve" class="btn btn-solid btn-sm">Reserve D-01</a>
+        <button type="button" class="burger-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#hardware">Hardware Overview</a>
+      <a href="#optics">Optical Bench</a>
+      <a href="#display">Dual Display Studio</a>
+      <a href="#thermal">Thermal Endurance</a>
+      <a href="#service">Case &amp; Repairability</a>
+      <a href="#specs">Specifications</a>
+      <a href="#reserve" class="mobile-nav-cta">Configure Batch 01</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero frame" id="hardware">
+      <div class="hero-left">
+        <div class="hero-top-meta hero-enter" style="--d:0">
+          <span>First Edition · Batch 01</span>
+          <span id="batchCountHeader">418 of 1,000 remaining</span>
+        </div>
+        <div class="hero-copy">
+          <h1 class="hero-enter" style="--d:1">Built like a camera.<br>Quiet as paper.</h1>
+          <p class="hero-enter" style="--d:2">DATUM D-01 is a 7.9mm bead-blasted Grade 5 titanium phone with a physical 6-blade aperture, a 24-detent aluminum control dial, a rear e-paper window, and a hardware switch that cuts the microphone and camera bus at the board.</p>
+          <div class="hero-actions hero-enter" style="--d:3">
+            <a href="#reserve" class="btn btn-solid">Build Your Unit</a>
+            <a href="#optics" class="btn btn-outline">Test the Aperture</a>
+          </div>
+        </div>
+        <dl class="hero-facts hero-enter" style="--d:4">
+          <div><dt>Chassis</dt><dd>Ti-6Al-4V · 7.9 mm</dd></div>
+          <div><dt>Weight</dt><dd>188 g balanced</dd></div>
+          <div><dt>Primary Optics</dt><dd>35mm &amp; 85mm · f/1.4–4.0</dd></div>
+          <div><dt>Battery</dt><dd>5,800 mAh Si-C</dd></div>
+        </dl>
+      </div>
+      <div class="hero-right hero-enter" style="--d:2">
+        <div class="stage-bar">
+          <div class="stage-views" role="tablist" aria-label="Device angle">
+            <button type="button" class="view-tab is-active" data-view="rear" role="tab" aria-selected="true">Rear</button>
+            <button type="button" class="view-tab" data-view="front" role="tab" aria-selected="false">Front OS</button>
+            <button type="button" class="view-tab" data-view="dimensions" role="tab" aria-selected="false">Dimensions</button>
+            <button type="button" class="view-tab" data-view="profile" role="tab" aria-selected="false">Profile</button>
+          </div>
+          <span class="stage-caption" id="stageCaption">Brushed Titanium</span>
+        </div>
+        <div class="stage-viewport" id="stageViewport">
+          <canvas id="hardwareCanvas" aria-label="Interactive Datum D-01 model"></canvas>
+          <div class="stage-hint" id="stageHint">Move cursor to inspect reflections</div>
+        </div>
+        <div class="stage-dock">
+          <div class="dock-cell">
+            <span class="dock-label">Finish</span>
+            <div class="finish-group" id="heroFinishes">
+              <button type="button" class="finish-chip is-active" data-finish="titanium"><span class="dot dot-titanium"></span>Titanium</button>
+              <button type="button" class="finish-chip" data-finish="slate"><span class="dot dot-slate"></span>Matte Slate</button>
+              <button type="button" class="finish-chip" data-finish="ceramic"><span class="dot dot-ceramic"></span>Warm Ceramic</button>
+            </div>
+          </div>
+          <div class="dock-cell">
+            <div class="dock-row">
+              <span class="dock-label">Knurled Side Dial</span>
+              <span class="dock-val" id="dialReadout">Stop 04 · 35mm</span>
+            </div>
+            <input type="range" id="dialSlider" min="0" max="24" step="1" value="4" class="slider" aria-label="Rotate knurled aluminum dial">
+          </div>
+          <div class="dock-cell">
+            <span class="dock-label">Hardware Bus Switch</span>
+            <button type="button" class="bus-toggle" id="busToggle" aria-pressed="false">
+              <span class="bus-rail"><span class="bus-knob"></span></span>
+              <span id="busToggleText">Mic &amp; Cam Connected</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pillars frame" data-stagger>
+      <article class="pillar" data-reveal>
+        <span class="pillar-tag">Machining</span>
+        <h2>One billet. Four Torx screws.</h2>
+        <p>Milled from solid Grade 5 titanium to ±0.02mm tolerance. No glued-shut glass backs—the rear panel lifts cleanly for battery or display service.</p>
+      </article>
+      <article class="pillar" data-reveal>
+        <span class="pillar-tag">Hardware Privacy</span>
+        <h2>Disconnect without software trust.</h2>
+        <p>The recessed left-rail slide switch physically opens the microphone array and camera MIPI bus, confirmed by a flush mechanical indicator.</p>
+      </article>
+      <article class="pillar" data-reveal>
+        <span class="pillar-tag">Datum OS 1.0</span>
+        <h2>Zero ads. Zero background telemetry.</h2>
+        <p>A monochrome-first interface built for fast capture and quiet reading, backed by an unlocked bootloader and seven years of signed updates.</p>
+      </article>
+    </section>
+    <section class="section frame" id="optics">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Optical Bench</span>
+          <h2>Two 50MP primes. Six steel blades.</h2>
+        </div>
+        <p class="section-intro">Skip synthetic portrait blur and filler lenses. D-01 pairs two large 1/1.28-inch sensors with a mechanical diaphragm. Slide the f-stop and click anywhere in the frame to rack focus between foreground and background.</p>
+      </div>
+      <div class="optics-layout" data-reveal>
+        <div class="panel iris-col">
+          <div class="panel-head"><span>Diaphragm Assembly</span><span id="pupilReadout">Entrance Pupil 6.42 mm</span></div>
+          <div class="iris-stage"><canvas id="irisCanvas" aria-label="Interactive 6-blade mechanical aperture"></canvas></div>
+          <div class="iris-controls">
+            <div class="stop-row" id="stopButtons">
+              <button type="button" class="pill-btn is-active" data-stop="1.4">f/1.4</button>
+              <button type="button" class="pill-btn" data-stop="2.0">f/2.0</button>
+              <button type="button" class="pill-btn" data-stop="2.8">f/2.8</button>
+              <button type="button" class="pill-btn" data-stop="4.0">f/4.0</button>
+            </div>
+            <input type="range" id="apertureSlider" min="1.4" max="4.0" step="0.1" value="1.4" class="slider" aria-label="Adjust aperture f-stop">
+            <div class="control-split">
+              <span class="dock-label">Focal Length</span>
+              <div class="btn-group" id="focalGroup">
+                <button type="button" class="pill-btn is-active" data-focal="35">35mm</button>
+                <button type="button" class="pill-btn" data-focal="85">85mm</button>
+              </div>
+            </div>
+            <div class="control-split">
+              <span class="dock-label">Focus Plane</span>
+              <div class="btn-group" id="focusGroup">
+                <button type="button" class="pill-btn is-active" data-plane="near">Near Subject</button>
+                <button type="button" class="pill-btn" data-plane="far">Infinity</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel vf-col">
+          <div class="panel-head"><span>Optical Viewfinder (Click Frame to Rack Focus)</span><span id="vfMeta">35mm · f/1.4 · 1/1250s · ISO 100</span></div>
+          <div class="vf-stage">
+            <canvas id="vfCanvas" aria-label="Interactive depth of field simulation"></canvas>
+            <div class="vf-footer">
+              <span id="vfDof">Depth of Field: 0.43 m</span>
+              <span id="vfFocusLabel">Focus: Near (1.1 m)</span>
+              <span>14-bit DNG RAW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section frame" id="display">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Dual Display Studio</span>
+          <h2>144Hz flat OLED in front.<br>Zero-watt E-Ink in back.</h2>
+        </div>
+        <div class="display-head-right">
+          <p class="section-intro">Two displays with opposite jobs: a flat 6.44-inch sapphire-shielded LTPO panel when you need speed, and a flush 300 PPI e-paper window when you put the phone face-down.</p>
+          <div class="seg-track" id="displayViewSwitch" role="tablist" aria-label="Display focus mode">
+            <div class="seg-thumb" id="displayViewThumb" aria-hidden="true"></div>
+            <button type="button" class="seg-opt is-active" data-surface="oled" role="tab" aria-selected="true">Front 144Hz OLED</button>
+            <button type="button" class="seg-opt" data-surface="eink" role="tab" aria-selected="false">Rear Zero-Watt E-Ink</button>
+          </div>
+        </div>
+      </div>
+      <div class="display-deck" id="displayDeck" data-surface="oled" data-reveal>
+        <article class="display-card is-active" id="oledSurface" data-panel="oled">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="head-cluster">
+                <span class="status-pip" id="oledPip" aria-hidden="true"></span>
+                <span>6.44-inch Flat LTPO OLED · Optical Test Glass</span>
+              </div>
+              <div class="btn-group" id="oledModeGroup">
+                <button type="button" class="pill-btn is-active" data-omode="persistence">60 vs 144Hz Split</button>
+                <button type="button" class="pill-btn" data-omode="ltpo">1–144Hz Adaptive Ramp</button>
+              </div>
+            </div>
+            <div class="oled-stage" id="oledStage">
+              <canvas id="oledCanvas" aria-label="Interactive 144Hz LTPO OLED persistence and ramp bench"></canvas>
+              <div class="caliper-line" id="oledCaliper" role="slider" tabindex="0" aria-label="Slide 60Hz versus 144Hz comparison caliper" aria-valuemin="15" aria-valuemax="85" aria-valuenow="52">
+                <div class="caliper-knob"><span>60</span><i aria-hidden="true"></i><span>144</span></div>
+              </div>
+              <div class="oled-overlay-badge" id="oledOverlayBadge">Drag caliper · Hover glass to scrub</div>
+            </div>
+            <div class="oled-toolbar">
+              <div class="toolbar-group">
+                <span class="dock-label">Scroll Velocity</span>
+                <div class="btn-group" id="oledSpeedGroup">
+                  <button type="button" class="pill-btn" data-speed="360">Slow Pan</button>
+                  <button type="button" class="pill-btn is-active" data-speed="740">Thumb Flick</button>
+                  <button type="button" class="pill-btn" data-speed="1180">Fast Scrub</button>
+                </div>
+              </div>
+              <div class="toolbar-group">
+                <span class="dock-label">Live Panel Telemetry</span>
+                <div class="live-hz-readout">
+                  <strong id="liveHzValue">144 Hz</strong>
+                  <span id="liveMsValue">6.94 ms</span>
+                  <span id="liveWattValue">0.94 W</span>
+                </div>
+              </div>
+              <div class="toolbar-group toolbar-end">
+                <button type="button" class="pill-btn" id="oledPauseBtn" aria-pressed="false">Pause Motion</button>
+              </div>
+            </div>
+            <div class="display-metrics">
+              <div><span>Resolution</span><strong>2688 × 1220 · 460 PPI</strong></div>
+              <div><span>Refresh Range</span><strong class="warm-val">1 – 144 Hz LTPO 4.0</strong></div>
+              <div><span>Peak Luminance</span><strong>2,600 nits flat glass</strong></div>
+              <div><span>Dimming</span><strong>2,160 Hz high-freq PWM</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="display-card" id="einkSurface" data-panel="eink">
+          <div class="eink-studio-grid">
+            <div class="panel eink-stage-panel">
+              <div class="panel-head">
+                <div class="head-cluster">
+                  <span class="status-pip pip-idle" id="einkPip" aria-hidden="true"></span>
+                  <span id="einkHeaderStatus">Rear 1.9-inch 300 PPI E-Paper · 0.00 mW Hold</span>
+                </div>
+                <button type="button" class="pill-btn" id="deskFlipBtn" aria-pressed="false">Place Face-Down</button>
+              </div>
+              <div class="eink-desk-stage" id="einkDeskStage">
+                <div class="desk-chassis-wrap" id="deskChassisWrap">
+                  <div class="desk-chassis-face desk-front-ghost" aria-hidden="true"><span>FRONT OLED SLEEPING</span><strong>0.00 W</strong></div>
+                  <div class="desk-chassis-face desk-rear-slab">
+                    <div class="slab-meta"><span>TI-6AL-4V RECESS</span><span id="einkPowerBadge">DRAW: 0.00 mW</span></div>
+                    <div class="eink-aperture-frame"><canvas id="einkCanvas" aria-label="Rear 300 PPI E-Ink window"></canvas></div>
+                    <div class="slab-foot"><span>ANTI-GLARE SAPPHIRE COAT</span><span>300 PPI MONOCHROME</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel eink-inspector">
+              <div class="panel-head"><span>E-Paper Controller</span><span>Live Sync to Hero</span></div>
+              <div class="eink-controls">
+                <div class="field">
+                  <span class="dock-label">Editorial Face</span>
+                  <div class="mode-grid" id="einkModes">
+                    <button type="button" class="pill-btn is-active" data-mode="sign">Studio Sign</button>
+                    <button type="button" class="pill-btn" data-mode="chrono">Chronograph</button>
+                    <button type="button" class="pill-btn" data-mode="tape">Field Tape</button>
+                    <button type="button" class="pill-btn" data-mode="pass">Boarding Pass</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="einkInput" class="dock-label">Custom Studio Sign (16 chars)</label>
+                  <div class="inline-row">
+                    <input type="text" id="einkInput" maxlength="16" value="IN STUDIO" autocomplete="off">
+                    <button type="button" class="btn btn-outline btn-sm" id="einkApply">Write Ink</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="dock-label">Waveform Profile</span>
+                  <div class="btn-group" id="einkWaveformGroup">
+                    <button type="button" class="pill-btn is-active" data-wave="full">Full Clean Clear</button>
+                    <button type="button" class="pill-btn" data-wave="fast">Fast Partial</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="dock-label">Quick Tags</span>
+                  <div class="chip-row" id="einkPresets">
+                    <button type="button" class="pill-btn" data-tag="IN STUDIO">IN STUDIO</button>
+                    <button type="button" class="pill-btn" data-tag="DO NOT DISTURB">DO NOT DISTURB</button>
+                    <button type="button" class="pill-btn" data-tag="FIELD WORK">FIELD WORK</button>
+                    <button type="button" class="pill-btn" data-tag="RAW CAPTURE">RAW CAPTURE</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section frame" id="thermal">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Silicon &amp; Thermal Bench</span>
+          <h2>5,800 mAh Silicon-Carbon. Sustained without throttle.</h2>
+        </div>
+        <p class="section-intro">A 4,820 mm&sup2; sintered copper vapor chamber bonds directly to the titanium perimeter frame. Select a workload profile below to inspect real-time power draw, surface temperature, and battery runtime.</p>
+      </div>
+      <div class="thermal-layout" data-reveal>
+        <div class="panel workload-list" id="workloadSelector" role="tablist" aria-label="Workload profiles"></div>
+        <div class="panel thermal-readout">
+          <div class="panel-head"><span id="workloadHeading">4K60 14-bit RAW Capture</span><span id="workloadStatus">Sustained · Zero Frame Drops</span></div>
+          <div class="thermal-body">
+            <div class="thermal-metrics">
+              <div class="t-metric"><span class="dock-label">Projected Runtime</span><strong id="tRuntime">7.4 hrs</strong></div>
+              <div class="t-metric"><span class="dock-label">Rail Temperature</span><strong id="tTemp">37.8 °C</strong></div>
+              <div class="t-metric"><span class="dock-label">Board Power Draw</span><strong id="tWatts">4.6 W</strong></div>
+              <div class="t-metric"><span class="dock-label">Active Refresh</span><strong id="tRefresh">60 Hz LTPO</strong></div>
+            </div>
+            <div class="thermal-bars">
+              <div class="bar-row">
+                <div class="dock-row"><span class="dock-label">Thermal Headroom (Max 45°C Limit)</span><span class="dock-val" id="tHeadroomLabel">74% Clear</span></div>
+                <div class="bar-track"><div class="bar-fill" id="tTempBar"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="dock-row"><span class="dock-label">Silicon-Carbon Efficiency Curve</span><span class="dock-val" id="tEffLabel">86% Optimal</span></div>
+                <div class="bar-track"><div class="bar-fill bar-fill-warm" id="tEffBar"></div></div>
+              </div>
+            </div>
+            <p class="thermal-note" id="tNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section frame" id="service"></section>
+    <section class="section frame" id="specs">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Technical Sheet</span>
+          <h2>Full hardware specification.</h2>
+        </div>
+        <div class="spec-actions">
+          <div class="btn-group" id="specFilters" role="tablist" aria-label="Specification categories">
+            <button type="button" class="pill-btn is-active" data-cat="all">All</button>
+            <button type="button" class="pill-btn" data-cat="chassis">Chassis</button>
+            <button type="button" class="pill-btn" data-cat="optics">Optics</button>
+            <button type="button" class="pill-btn" data-cat="silicon">Display &amp; Silicon</button>
+            <button type="button" class="pill-btn" data-cat="power">Power &amp; OS</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="exportSpecBtn">Export Spec (.TXT)</button>
+        </div>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="spec-table">
+          <thead><tr><th>Group</th><th>Component</th><th>Specification</th></tr></thead>
+          <tbody id="specBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="section frame" id="reserve">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Batch 01 Allocation</span>
+          <h2>Configure and lock a serial number.</h2>
+        </div>
+        <p class="section-intro">First-run units ship in foam-lined aluminum transit cases with a laser-etched batch number. Configure your hardware below to generate a downloadable allocation pass stored in your local reservation ledger.</p>
+      </div>
+      <div class="reserve-layout" data-reveal>
+        <form class="panel config-form" id="orderForm" novalidate>
+          <div class="form-block"><span class="dock-label">1. Chassis Finish</span><div class="card-grid" id="orderFinishGrid"></div></div>
+          <div class="form-block"><span class="dock-label">2. Memory &amp; Storage</span><div class="card-grid" id="orderStorageGrid"></div></div>
+          <div class="form-block"><span class="dock-label">3. Companion Hardware</span><div class="addon-stack" id="orderAddonList"></div></div>
+          <div class="form-block">
+            <span class="dock-label">4. Holder Details</span>
+            <div class="input-grid">
+              <div class="field"><label for="holderName">Full Name</label><input type="text" id="holderName" placeholder="Your full name" required></div>
+              <div class="field"><label for="holderEmail">Dispatch Email</label><input type="email" id="holderEmail" placeholder="name@example.com" required></div>
+              <div class="field">
+                <label for="holderRegion">Region</label>
+                <select id="holderRegion">
+                  <option value="South &amp; Southeast Asia">South &amp; Southeast Asia</option>
+                  <option value="Europe &amp; UK">Europe &amp; UK</option>
+                  <option value="North America">North America</option>
+                  <option value="East Asia &amp; Oceania">East Asia &amp; Oceania</option>
+                </select>
+              </div>
+              <div class="field"><label for="holderEngraving">Case Engraving (Optional)</label><input type="text" id="holderEngraving" maxlength="12" placeholder="Up to 12 chars"></div>
+            </div>
+          </div>
+          <div class="error-banner" id="orderError" role="alert" hidden></div>
+          <button type="submit" class="btn btn-solid btn-block">Generate Serialized Allocation Pass</button>
+        </form>
+        <aside class="summary-col">
+          <div class="panel">
+            <div class="panel-head"><span>Build Manifest</span><span>Batch 01 · Q1 Dispatch</span></div>
+            <div class="manifest-lines" id="manifestLines"></div>
+            <div class="manifest-total"><span>Estimated Total</span><strong id="manifestTotal">$890</strong></div>
+            <p class="manifest-note">No payment is taken here. Submitting issues a Batch 01 build serial saved locally on your device.</p>
+          </div>
+          <div class="panel" id="passPanel" hidden>
+            <div class="panel-head"><span>Issued Pass</span><span id="passSerialLabel">DTM-01-0000</span></div>
+            <div class="pass-preview"><canvas id="passCanvas" width="760" height="420" aria-label="Datum D-01 Allocation Pass"></canvas></div>
+            <div class="pass-btns">
+              <button type="button" class="btn btn-solid btn-sm" id="downloadPassBtn">Download PNG</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copySerialBtn">Copy Serial</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><span>Saved Allocations</span><span id="ledgerCount">0 Units</span></div>
+            <div class="ledger-body" id="ledgerBody"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer frame">
+    <div>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-title">DATUM INSTRUMENTS</span></div>
+      <p class="footer-note">Independent optical and mobile hardware studio. Designed for long service life, physical control, and visual restraint.</p>
+    </div>
+    <div>
+      <span class="dock-label">Sections</span>
+      <ul class="footer-list">
+        <li><a href="#hardware">D-01 Hardware Stage</a></li>
+        <li><a href="#optics">6-Blade Optical Bench</a></li>
+        <li><a href="#display">Dual Display Studio</a></li>
+        <li><a href="#service">Transit Case &amp; Repair</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="dock-label">Production Info</span>
+      <ul class="footer-list muted-list">
+        <li>Model: D-01 Revision 4.2</li>
+        <li>Chassis: Grade 5 Titanium</li>
+        <li>Tolerance: ISO 2768-f</li>
+        <li>Batch 01 Allocation Open</li>
+      </ul>
+    </div>
+    <div class="footer-credit">
+      <span>Designed &amp; Developed by <strong>Chamalsha Liyanage</strong></span>
+      <span class="credit-school">Kingswood College Kandy</span>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="stage-tex.js"></script>
+  <script src="stage-draw.js"></script>
+  <script src="stage.js"></script>
+  <script src="optics.js"></script>
+  <script src="oled-bench.js"></script>
+  <script src="eink-bench.js"></script>
+  <script src="labs.js"></script>
+  <script src="service.js"></script>
+  <script src="order.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

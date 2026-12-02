@@ -1,0 +1,252 @@
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--warm);
+  outline-offset: 2px;
+}
+
+.spec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.service-view {
+  display: none;
+}
+
+.service-view.is-active {
+  display: block;
+  animation: surfaceIn 0.45s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.case-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 20px;
+}
+
+.case-stage-wrap {
+  height: 360px;
+  background: #0d0f12;
+}
+
+#caseCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-row {
+  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  transition: background 0.24s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.24s ease;
+}
+
+.case-row:last-child {
+  border-bottom: none;
+}
+
+.case-row strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.case-row span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.case-row .case-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.case-row.is-active {
+  background: var(--surface-raised);
+  border-left-color: var(--warm);
+}
+
+.case-row.is-active strong {
+  color: var(--ink);
+}
+
+.case-row.is-active .case-code {
+  color: var(--warm);
+}
+
+.case-detail-foot {
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  line-height: 1.55;
+}
+
+.repair-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+}
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 18px;
+}
+
+.part-card {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.part-card:hover {
+  border-color: var(--line-strong);
+}
+
+.part-card.is-active {
+  border-color: var(--warm);
+  background: var(--surface-raised);
+}
+
+.part-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.part-top strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.part-top span {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--warm);
+}
+
+.part-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+}
+
+.repair-guide {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.repair-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.repair-specs div {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.repair-specs span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+.repair-specs strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.repair-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.repair-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+.repair-steps li b {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--warm);
+  font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .case-layout,
+  .repair-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .parts-grid,
+  .repair-specs {
+    grid-template-columns: 1fr;
+  }
+}

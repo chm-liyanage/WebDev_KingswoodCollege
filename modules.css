@@ -1,0 +1,263 @@
+.panel {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.optics-layout {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 20px;
+}
+
+.iris-stage {
+  height: 290px;
+  background: #0e0f12;
+  border-bottom: 1px solid var(--line);
+}
+
+#irisCanvas,
+#vfCanvas,
+#oledCanvas,
+#einkCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.iris-controls {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stop-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.control-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.vf-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.vf-stage {
+  position: relative;
+  flex: 1;
+  min-height: 440px;
+  background: #090a0c;
+  cursor: crosshair;
+}
+
+.vf-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(12, 13, 15, 0.82);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--silver);
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--ink);
+}
+
+.inline-row {
+  display: flex;
+  gap: 8px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.thermal-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+}
+
+.workload-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.workload-btn {
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.28s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.28s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.workload-btn:last-child {
+  border-bottom: none;
+}
+
+.workload-btn strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+  transition: color 0.22s ease;
+}
+
+.workload-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.workload-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.workload-btn.is-active {
+  background: var(--surface-raised);
+  border-left-color: var(--warm);
+}
+
+.workload-btn.is-active strong {
+  color: var(--ink);
+}
+
+.thermal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.thermal-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.t-metric {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.t-metric strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.thermal-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 50%;
+  background: var(--silver);
+  transition: width 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.bar-fill-warm {
+  background: var(--warm);
+}
+
+.thermal-note {
+  font-size: 0.88rem;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
