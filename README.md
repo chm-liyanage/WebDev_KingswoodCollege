@@ -1,6 +1,6 @@
 # DATUM D-01 — Product Launch Website
 
-A responsive product launch and interactive hardware showcase for **DATUM D-01 (Batch 01)**, an original flagship smartphone concept built with HTML5, CSS3, and modular vanilla JavaScript.
+A responsive product launch and interactive hardware showcase for **DATUM D-01**, an original flagship smartphone concept built with HTML5, CSS3, and modular vanilla JavaScript.
 
 ## Features
 - **Interactive Hardware Stage:** Switch between Rear, Front OS, Orthographic Dimensions, and 7.9mm Profile views, test finishes, rotate the knurled side dial, and toggle the hardware privacy bus switch.
@@ -12,6 +12,6 @@ A responsive product launch and interactive hardware showcase for **DATUM D-01 (
 ## Running Locally
 No build step or server is required. Keep all project files in the same folder and open `index.html` in any modern web browser.
 
-## Author
+## By
 **Chamalsha Liyanage**  
 Kingswood College Kandy
